@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>出雲大社 読本｜歴史・境内図・豆知識</title>
+<style>
+:root{
+  --ink:#1c2233; --ink2:#454c60; --ink3:#7c8395;
+  --line:#e2e1da; --bg:#faf9f5; --card:#fff;
+  --deep:#2a3550; --deep2:#3e4c6e;
+  --brass:#9a7b3f; --brass-bg:#faf4e6;
+  --red:#a8443a; --red-bg:#fbeeec;
+  --green:#4a6b52; --green-bg:#edf3ee;
+  --blue:#3d6a86; --blue-bg:#ecf3f7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",sans-serif,"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji";
+  line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:840px;margin:0 auto;padding:0 18px 80px}
+header{background:linear-gradient(158deg,#141b2e 0%,#2a3550 46%,#4a5578 76%,#8a7a56 100%);
+  color:#fff;padding:52px 18px 44px;margin-bottom:30px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(230,200,130,.26),transparent 68%)}
+header .inner{max-width:840px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:.3em;color:#e2c98f;font-weight:700;margin-bottom:14px}
+h1{margin:0 0 8px;font-size:31px;line-height:1.35;letter-spacing:.01em;font-weight:800}
+.yomi{font-size:14px;color:#c3cbe0;margin:0 0 16px;letter-spacing:.16em}
+.lede{color:#ccd3e4;font-size:15px;margin:0;max-width:660px}
+h2{font-size:20px;margin:52px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--deep);display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+h2 .n{background:var(--deep);color:#fff;min-width:26px;height:26px;padding:0 6px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;flex:none}
+h3{font-size:16.5px;margin:30px 0 10px;color:var(--deep)}
+p{margin:0 0 14px}
+.desc{font-size:14.5px;color:var(--ink2)}
+.desc b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.quote{background:#fff;border-left:4px solid var(--brass);border-radius:0 10px 10px 0;padding:14px 20px;margin:16px 0;font-size:14.5px;color:var(--ink2)}
+.quote .yaku{display:block;margin-top:8px;color:var(--ink3);font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.st{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center}
+.st .v{font-size:22px;font-weight:800;color:var(--deep);letter-spacing:-.02em;line-height:1.25}
+.st .v small{font-size:13px;font-weight:700}
+.st .l{font-size:11.5px;color:var(--ink3);margin-top:3px;line-height:1.5}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.tl{border-left:2px solid var(--line);margin:18px 0 6px 10px;padding:6px 0 0 0}
+.ev{position:relative;padding:0 0 20px 24px}
+.ev::before{content:"";position:absolute;left:-6px;top:9px;width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid var(--deep2)}
+.ev.key::before{background:var(--brass);border-color:var(--brass)}
+.yr{font-size:12.5px;font-weight:800;color:var(--deep2);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.ttl{font-size:15.5px;font-weight:700;margin:1px 0 4px}
+.ev p{font-size:13.8px;color:var(--ink2);margin:0}
+.note{background:var(--green-bg);border:1px solid #cbdfd0;border-radius:9px;padding:10px 14px;font-size:13.5px;color:#2e5138;margin:10px 0}
+.warn{background:var(--red-bg);border:1px solid #eecdc8;border-radius:9px;padding:10px 14px;font-size:13.5px;color:#8a3128;margin:10px 0}
+.myth{background:var(--brass-bg);border:1px solid #ecdcb4;border-radius:9px;padding:10px 14px;font-size:13.5px;color:#71571e;margin:10px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;min-width:520px}
+th{background:#eeeee8;text-align:left;padding:10px 12px;font-weight:700;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.pick{background:#fdfcf6}
+.pick td:first-child{font-weight:700}
+.mapwrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:18px 0}
+.mapwrap svg{display:block;border-radius:9px}
+ul.pl{padding-left:1.2em;font-size:14.5px;color:var(--ink2)}
+ul.pl li{margin-bottom:7px}
+ul.pl b{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.two{grid-template-columns:1fr}h1{font-size:24px}header{padding:38px 18px 34px}}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3)}
+footer a{color:var(--ink3)}
+.src{columns:2;column-gap:22px;font-size:11.5px;line-height:1.75}
+@media(max-width:640px){.src{columns:1}}
+@page{size:A4;margin:10mm}
+@media print{
+  html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:100%;padding:0 4px 0}
+  header{margin-bottom:24px;padding:34px 18px 30px;border-radius:0}
+  header .inner{max-width:100%}
+  .ev,.card,.quote,.note,.warn,.myth,.st,h2,h3,tr,.mapwrap{break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid;page-break-after:avoid}
+  .tw{overflow:visible}
+  table{min-width:0;width:100%;font-size:12.5px}
+  th,td{padding:7px 9px}
+  .mapwrap{padding:6px;break-before:page}
+  footer{break-inside:avoid}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="eyebrow">IZUMO OYASHIRO · 読本</div>
+    <h1>出雲大社</h1>
+    <p class="yomi">いづもおおやしろ ── これが正式な読み</p>
+    <p class="lede">「いずもたいしゃ」は通称です。しかもこの社号自体、明治4年に付けられたもので、それ以前の千年以上は<b>「杵築大社（きづきのおおやしろ）」</b>と呼ばれていました。名前ひとつ取ってもそういう場所です。歴史・境内の見どころ・作法・そして公式が否定している俗説まで、まとめました。</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="stats">
+  <div class="st"><div class="v">24<small>m</small></div><div class="l">現在の御本殿の高さ<br>（8丈・国宝）</div></div>
+  <div class="st"><div class="v">1744<small>年</small></div><div class="l">今の本殿が建った年<br>延享元年・築280年超</div></div>
+  <div class="st"><div class="v">48<small>m</small>?</div><div class="l">平安期の本殿の伝承<br>16丈説。未証明</div></div>
+  <div class="st"><div class="v">3<small>m</small></div><div class="l">出土した巨大柱の径<br>スギ3本束ね</div></div>
+  <div class="st"><div class="v">4<small>拍手</small></div><div class="l">参拝は二礼四拍手一礼<br>例祭は八拍手</div></div>
+  <div class="st"><div class="v">13.6<small>m</small></div><div class="l">神楽殿の大注連縄<br>重さ5.2t</div></div>
+  <div class="st"><div class="v">西<small>向き</small></div><div class="l">御神座の向き<br>南向きの社殿の中で</div></div>
+  <div class="st"><div class="v">60<small>年</small></div><div class="l">遷宮の周期<br>伊勢の3倍</div></div>
+</div>
+
+<h2><span class="n">1</span>神話 ── 国を譲る代わりに、宮殿を要求した</h2>
+<p class="desc">出雲大社の祭神は<b>大国主大神（おおくにぬしのおおかみ）</b>。この社の起源は、『古事記』（712年）に記された<b>「国譲り」</b>にあります。天照大御神の使者に対し、大国主大神が葦原中国を譲る条件として出したのが、自分の住まいでした。</p>
+<div class="quote">
+「ただ僕（あ）が住所（すみか）をば、天つ神の御子の天津日継知らしめす、とだる天の御巣如（な）して、<b>底つ石根に宮柱ふとしり、高天の原に氷木（ひぎ）たかしりて</b>治めたまはば…」
+<span class="yaku">── 地底の岩盤まで届く太い柱を立て、千木を空高くそびえさせた宮を造ってくれるなら、と。この一節が、後の「巨大神殿」伝承の原点になります。</span>
+</div>
+<p class="desc">『日本書紀』（720年）では、その宮を<b>「天日隅宮（あめのひすみのみや）」</b>と呼び、造営の仕様まで指定しています ──「<b>其の宮を造る制（のり）は、柱は高く大く、板は広く厚くせむ</b>」。<br>
+つまり<b>「高く、太く、大きく」は神話の時点で要求されていた</b>わけです。これが後の話に効いてきます。</p>
+<div class="note"><b>創建年は誰も知りません。</b>出雲大社公式は「遥か神代の時代に遡る」とするのみで、具体的な年代を示していません。史料上の早い造営記録は『日本書紀』斉明5年（659年）の、出雲国造に社殿を修築させた記事です。</div>
+
+<h2><span class="n">2</span>名前 ── 「出雲大社」は明治生まれ</h2>
+<p class="desc">『出雲国風土記』（733年成立）の杵築郷条には、こう記されています。<b>「所造天下大神（あめのしたつくらししおおかみ＝大国主）の宮を造ろうと、諸々の神々が集まって杵築（きづ）いた。だから寸付（きづき）という」</b>。地名の由来が、そのまま社殿造営の伝承になっています。</p>
+<ul class="pl">
+<li><b>神亀3年（726年）</b>── 好字令により「寸付」を「<b>杵築</b>」に改字</li>
+<li>以後1000年以上、この社は<b>「杵築大社（きづきのおおやしろ）」</b></li>
+<li><b>明治4年（1871年）</b>── 官幣大社に列格し、<b>「出雲大社」に改称</b></li>
+</ul>
+<p class="desc">つまり<b>「出雲大社」という社号は150年ほどの歴史しかありません</b>。そして公式の読みは今も<b>「いづもおおやしろ」</b>です。</p>
+
+<h2><span class="n">3</span>巨大神殿の謎 ── 雲太、和二、京三</h2>
+<p class="desc"><b>天禄元年（970年）</b>、源為憲が7歳の子どものために書いた学習書『<b>口遊（くちずさみ）</b>』に、当時の巨大建築ベスト3が並んでいます。</p>
+<div class="quote" style="border-left-color:var(--deep);font-size:16px;text-align:center;padding:18px">
+<b>雲太、和二、京三</b>
+<span class="yaku" style="text-align:center">出雲太郎（出雲大社本殿）＞ 大和次郎（東大寺大仏殿）＞ 京三郎（平安京大極殿）</span>
+</div>
+<p class="desc">当時の東大寺大仏殿は約45m。<b>それより高い建物が、出雲にあった</b>ということになります。出雲大社の社伝は、平安期の本殿を<b>16丈＝約48m</b>とします（さらに上古は32丈＝96mという伝承もありますが、こちらは信憑性が疑問視されています）。</p>
+
+<h3>2000年、地面から柱が出てきた</h3>
+<p class="desc"><b>平成12年（2000年）3月</b>、拝殿の地下室拡張工事に先立つ事前調査で、八足門の前から<b>巨大な柱</b>が出土しました。</p>
+<div class="tw">
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tbody>
+<tr><td>発見</td><td>4月5日に1本目、4月22日に2本目。10月にさらに2箇所</td></tr>
+<tr><td>構造</td><td><b>スギの大木3本を1組に束ねた柱</b>。1本の直径 約1.35m、束ねて<b>直径 約3m</b></td></tr>
+<tr><td>柱穴</td><td>最大 約6m</td></tr>
+<tr><td>出土箇所</td><td>3箇所（中央の心御柱、正面の宇豆柱、南東の側柱）。残り6本は周辺建物の下に眠ると推定</td></tr>
+<tr><td>年代</td><td>放射性炭素年代測定により、<b>宝治2年（1248年）</b>の造営遷宮時のものである可能性が極めて高い ＝ <b>鎌倉時代前半</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="desc">この発見が衝撃だったのは、<b>千家家に伝わる古図『金輪御造営差図（かなわのごぞうえいさしず）』</b>と一致したからです。この図には、3本束ね柱9本を3×3のグリッドに配置した建物が描かれ、<b>引橋（階段）の長さは一町＝約109m</b>と記されていました。長年「絵空事」と見られていた図が、地面の下から裏付けられた形です。</p>
+
+<div class="warn">
+<b>ただし「48mだった」ことは、まだ証明されていません。</b><br>
+建築史家の復元案は割れています。<b>藤澤彰・宮本長二郎</b>は48m説を支持、<b>三浦正幸</b>は8丈（24m）説、<b>黒田龍二</b>は16丈説を退け、<b>浅川滋男</b>はいずれも採らず柱遺構の分析を重視。<br>
+島根県立古代出雲歴史博物館の岡宏三専門学芸員は、こう指摘しています ──「<b>地下に埋まっていた柱の残存部分が発見されたのであり、当初の柱の全長はまだ判明していない</b>」。<br>
+<b>「巨大な本殿が中世に実在した」ことは考古学的に裏付けられました。「48mだった」ことは、社伝＋古図＋『口遊』からの推定にとどまります。</b>
+</div>
+
+<h3>実際、何度も倒れています</h3>
+<p class="desc">高すぎたことの傍証が、倒壊記録です。平安〜鎌倉期の約110年間に、これだけ倒れています。</p>
+<ul class="pl">
+<li><b>長元4年（1031）</b>──「<b>風無くして顚倒</b>」（『日本紀略』『百錬抄』）。風もないのに倒れた</li>
+<li><b>康平4年（1061）</b>── 倒壊</li>
+<li><b>治暦3年（1067）</b>── 正殿造営、遷宮</li>
+<li><b>天仁2年（1109）</b>── 正殿転倒（史料に疑義あり）</li>
+<li><b>永治元年（1141）</b>── 正殿倒壊</li>
+</ul>
+<p class="desc">当時「<b>天下無双の大廈（たいか）</b>」と評された建物が、繰り返し自壊していた。この記録の生々しさが、巨大神殿説を支えています。</p>
+
+<h2><span class="n">4</span>現在の御本殿 ── 大社造という日本最古の様式</h2>
+<div class="tw">
+<table>
+<colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tbody>
+<tr class="pick"><td>造営</td><td><b>延享元年（1744年）10月7日</b>遷宮。3年半を要して完成。<b>築280年超</b></td></tr>
+<tr><td>高さ</td><td><b>8丈＝約24m</b>（文化庁データでは約24.2m）</td></tr>
+<tr><td>平面</td><td>一辺 約10.9mの正方形</td></tr>
+<tr><td>屋根</td><td>檜皮葺、切妻造・妻入</td></tr>
+<tr><td>指定</td><td>重要文化財（旧国宝）1900年4月7日 → <b>国宝 1952年3月29日</b></td></tr>
+</tbody>
+</table>
+</div>
+<h3>大社造の見どころ</h3>
+<ul class="pl">
+<li><b>9本の柱を「田の字」に並べた正方形</b>。中央に直径1mを超える<b>心御柱（しんのみはしら）</b>が立つ</li>
+<li>正面・背面の中央に<b>宇豆柱（うづばしら＝棟持柱）</b>。これが棟木を支える</li>
+<li>宇豆柱が真ん中に立っているので<b>戸口を中央に作れない</b>。だから<b>入口が向かって右寄り</b>にある ── 神社建築としてかなり異様な非対称です</li>
+<li><b>御神座は西向き。</b>社殿は南を向いているのに、大国主大神は西を向いて座っておられます。<b>参拝者が正面から拝むことを前提にしていない構造</b></li>
+<li>屋根に優美な曲線がある点で、直線的な神明造（伊勢）や住吉造と異なる</li>
+</ul>
+<div class="note"><b>だから「西の遥拝場」があります。</b>御本殿の西側に回ると、御神座と正面から向き合えます。公式は参拝順路として「御本殿周辺の瑞垣を<b>左回り（時計と反対回り）</b>に進んで各御社殿をお参りください」としており、この左回りの途中で西側を通ります。八足門で拝んで帰ってしまうと、大国主大神の正面には立てていないことになります。</div>
+<div class="note"><b>現存最古の大社造は出雲大社ではありません。</b>松江市大庭町の<b>神魂神社（かもすじんじゃ）本殿</b>で、文化庁は天正11年（1583年）の再建とします。心御柱に「正平元年（1346年）」の墨書銘があり1346年説も。国宝指定日は出雲大社本殿と同じ1952年3月29日です。</div>
+
+<h2><span class="n">5</span>年表でたどる</h2>
+<div class="tl">
+  <div class="ev key"><div class="yr">712 / 720</div><div class="ttl">『古事記』『日本書紀』</div><p>国譲りの代償としての宮殿。「柱は高く大く、板は広く厚くせむ」</p></div>
+  <div class="ev"><div class="yr">659</div><div class="ttl">出雲国造に社殿を修築させる</div><p>『日本書紀』斉明5年。史料上の早い造営記録</p></div>
+  <div class="ev"><div class="yr">726 / 733</div><div class="ttl">「寸付」→「杵築」／『出雲国風土記』成立</div><p>神々が集まって「杵築（きづ）いた」という地名起源</p></div>
+  <div class="ev key"><div class="yr">970</div><div class="ttl">『口遊』に「雲太、和二、京三」</div><p>日本一の高層建築として記録される</p></div>
+  <div class="ev"><div class="yr">1031</div><div class="ttl">「風無くして顚倒」</div><p>以後、平安〜鎌倉期に繰り返し倒壊</p></div>
+  <div class="ev key"><div class="yr">1248</div><div class="ttl">宝治2年の造営</div><p>2000年に出土した巨大柱は、この時のものと推定される</p></div>
+  <div class="ev"><div class="yr">1344</div><div class="ttl">出雲国造家が千家・北島に分裂</div><p>康永3年。守護代の仲介で神事と所領を等分</p></div>
+  <div class="ev"><div class="yr">1665</div><div class="ttl">三重塔を但馬・名草神社へ譲渡</div><p>杵築大社にはかつて三重塔があった。寛文造営用の妙見杉を提供された返礼</p></div>
+  <div class="ev key"><div class="yr">1667</div><div class="ttl">寛文の大造営 ── 本殿の「脱色」</div><p>約400年ぶりに「正殿式」が復活。1609年時点で<b>赤く塗られていた</b>本殿から仏教的要素を排し、<b>無塗装の白木に戻した</b>。明治の神仏分離より200年早い</p></div>
+  <div class="ev key"><div class="yr">1744</div><div class="ttl">延享元年 ── 現在の御本殿</div><p>10月7日遷宮。これが今も建っている</p></div>
+  <div class="ev"><div class="yr">1871</div><div class="ttl">「杵築大社」から「出雲大社」へ</div><p>明治4年。同年、御師職も廃止</p></div>
+  <div class="ev"><div class="yr">1952</div><div class="ttl">御本殿が国宝に</div><p>3月29日</p></div>
+  <div class="ev"><div class="yr">1959</div><div class="ttl">現在の拝殿が竣功</div><p>昭和28年5月の火災で焼失後、福山敏男の設計で再建</p></div>
+  <div class="ev key"><div class="yr">2000</div><div class="ttl">宇豆柱の発見</div><p>古図『金輪御造営差図』が現実だった</p></div>
+  <div class="ev key"><div class="yr">2008–2019</div><div class="ttl">平成の大遷宮</div><p>仮殿遷座祭 2008年4月20日 → <b>本殿遷座祭 2013年5月10日</b> → 完遂奉祝祭 2019年4月6日。<b>60年に一度</b>（伊勢の20年周期の3倍）。2013年は伊勢と重なる「ダブル遷宮」で、これは1953年以来60年ぶり</p></div>
+  <div class="ev"><div class="yr">2026</div><div class="ttl">大注連縄を8年ぶりに架け替え</div><p>7月21日。今、神楽殿の注連縄は真新しい状態です</p></div>
+</div>
+<div class="note"><b>平成の大遷宮の数字。</b>屋根の檜皮は<b>約64万枚</b>（施工した清水建設）〜約70万枚（島根県観光サイト）で資料により幅があります。檜皮の長さは3〜4尺（90〜120cm）で、一般的な社寺の2尺5寸（75cm）より大幅に長い特注品。大屋根の面積 約180坪（約595㎡）、軒先の厚さ 約1m、総額 約80億円。<br>
+なお<b>檜皮の枯渇が現実的な課題</b>で、将来に備えて広島県三次市で植林が進んでいますが、初回の採取目標は<b>約100年後</b>、採れる量は本殿屋根の1割にも満たない見込みです。</div>
+
+<h2><span class="n">6</span>境内図</h2>
+<div class="mapwrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 830" width="100%" role="img" aria-label="出雲大社 境内図">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f6f2"/><stop offset="1" stop-color="#eceae3"/></linearGradient><pattern id="wood" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#e6e2d6"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d8d2c0" stroke-width="2"/></pattern></defs>
+<rect width="900" height="830" rx="14" fill="url(#bg)"/>
+<path d="M120,20 Q300,-30 470,26 Q640,-24 790,26 L790,96 L120,96 Z" fill="#dfe6dc"/>
+<text x="648" y="62" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6c8271" letter-spacing="3">八 雲 山（禁足地）</text>
+<rect x="236" y="104" width="440" height="470" rx="6" fill="none" stroke="#c9c3b2" stroke-width="2.4" stroke-dasharray="1 0"/>
+<text x="246" y="122" font-size="10.5" fill="#a49c88" font-weight="700">荒垣</text>
+<rect x="330" y="150" width="250" height="230" rx="4" fill="none" stroke="#b3ab95" stroke-width="2"/>
+<text x="338" y="372" font-size="10" fill="#a49c88" font-weight="700">瑞垣（重文）</text>
+<path d="M452,790 L452,600 L452,546" stroke="#ded8c8" stroke-width="30" stroke-linecap="round" fill="none"/>
+<path d="M452,790 L452,600" stroke="#cfc7b2" stroke-width="30" stroke-linecap="round" fill="none" opacity=".6"/>
+<path d="M150,646 Q300,634 452,644 Q604,654 760,640" stroke="#bcd2df" stroke-width="9" fill="none"/>
+<text x="176" y="632" font-size="10.5" fill="#7fa0b3" font-weight="700">素鵞川</text>
+<rect x="392" y="158" width="120" height="86" rx="3" fill="#fff" stroke="#8b7f63" stroke-width="2.6"/>
+<text x="452" y="196" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1c2233">御本殿</text>
+<text x="452" y="214" text-anchor="middle" font-size="9.8" font-weight="600" fill="#6b6552">国宝・延享元年(1744)</text>
+<path d="M400,158 L452,140 L504,158" fill="none" stroke="#8b7f63" stroke-width="2.6"/>
+<text x="452" y="236" text-anchor="middle" font-size="10" fill="#a8443a" font-weight="800">御神座は西向き →</text>
+<rect x="408" y="112" width="88" height="28" rx="3" fill="#fff" stroke="#b9b1a0" stroke-width="1.6"/>
+<text x="452" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2233">素鵞社</text>
+<rect x="586" y="182" width="62" height="54" rx="3" fill="#fff" stroke="#b9b1a0" stroke-width="1.6"/>
+<text x="617" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2233">十九社</text>
+<text x="617" y="220" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6b6552">（東）</text>
+<rect x="258" y="182" width="62" height="54" rx="3" fill="#fff" stroke="#b9b1a0" stroke-width="1.6"/>
+<text x="289" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2233">十九社</text>
+<text x="289" y="220" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6b6552">（西）</text>
+<rect x="264" y="266" width="54" height="30" rx="3" fill="#fff" stroke="#b9b1a0" stroke-width="1.6"/>
+<text x="291" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2233">氏社</text>
+<rect x="600" y="120" width="60" height="30" rx="3" fill="#fff" stroke="#b9b1a0" stroke-width="1.6"/>
+<text x="630" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2233">釜社</text>
+<rect x="600" y="262" width="64" height="32" rx="3" fill="#fff" stroke="#b9b1a0" stroke-width="1.6"/>
+<text x="632" y="282" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c2233">彰古館</text>
+<rect x="392" y="392" width="120" height="30" rx="3" fill="#fff" stroke="#8b7f63" stroke-width="2.2"/>
+<text x="452" y="412" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2233">八足門</text>
+<rect x="368" y="436" width="168" height="54" rx="3" fill="#fff" stroke="#8b7f63" stroke-width="2.4"/>
+<text x="452" y="462" text-anchor="middle" font-size="15" font-weight="800" fill="#1c2233">拝  殿</text>
+<text x="452" y="478" text-anchor="middle" font-size="9.3" font-weight="600" fill="#6b6552">昭和34年・注連縄6.5m/1t</text>
+<rect x="120" y="398" width="116" height="74" rx="3" fill="url(#wood)" stroke="#8b7f63" stroke-width="2.4"/>
+<text x="178" y="428" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1c2233">神楽殿</text>
+<text x="178" y="444" text-anchor="middle" font-size="10" font-weight="700" fill="#a8443a">大注連縄</text>
+<text x="178" y="457" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6b6552">13.6m・5.2t</text>
+<rect x="600" y="404" width="72" height="40" rx="3" fill="#fff" stroke="#b9b1a0" stroke-width="1.6"/>
+<text x="636" y="422" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2233">神祜殿</text>
+<text x="636" y="435" text-anchor="middle" font-size="9" font-weight="600" fill="#6b6552">(宝物殿)</text>
+<rect x="300" y="556" width="50" height="26" rx="3" fill="#fff" stroke="#b9b1a0" stroke-width="1.6"/>
+<text x="325" y="574" text-anchor="middle" font-size="10" font-weight="700" fill="#1c2233">手水舎</text>
+<rect x="586" y="600" width="60" height="28" rx="3" fill="#fff" stroke="#b9b1a0" stroke-width="1.6"/>
+<text x="616" y="618" text-anchor="middle" font-size="12" font-weight="800" fill="#a8443a">祓社</text>
+<g stroke="#9a7b3f" stroke-width="2.8" stroke-linecap="round" fill="none"><line x1="435.0" y1="521.0" x2="469.0" y2="521.0"/><line x1="438.4" y1="527.0" x2="465.6" y2="527.0"/><line x1="441.8" y1="521.0" x2="441.8" y2="539.0"/><line x1="462.2" y1="521.0" x2="462.2" y2="539.0"/></g>
+<text x="452" y="516" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a7b3f">銅鳥居（四の鳥居）</text>
+<text x="452" y="505" text-anchor="middle" font-size="9" font-weight="600" fill="#8a7c58">寛文6年(1666)・毛利綱広</text>
+<g stroke="#9a7b3f" stroke-width="2.8" stroke-linecap="round" fill="none"><line x1="435.0" y1="607.0" x2="469.0" y2="607.0"/><line x1="438.4" y1="613.0" x2="465.6" y2="613.0"/><line x1="441.8" y1="607.0" x2="441.8" y2="625.0"/><line x1="462.2" y1="607.0" x2="462.2" y2="625.0"/></g>
+<text x="524" y="614" text-anchor="start" font-size="10" font-weight="700" fill="#9a7b3f">三の鳥居</text>
+<g stroke="#9a7b3f" stroke-width="3.5" stroke-linecap="round" fill="none"><line x1="430.75" y1="780.75" x2="473.25" y2="780.75"/><line x1="435.0" y1="788.25" x2="469.0" y2="788.25"/><line x1="439.25" y1="780.75" x2="439.25" y2="803.25"/><line x1="464.75" y1="780.75" x2="464.75" y2="803.25"/></g>
+<text x="452" y="812" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a7b3f">勢溜の大鳥居（二の鳥居）</text>
+<text x="452" y="824" text-anchor="middle" font-size="9.3" font-weight="600" fill="#8a7c58">2018年に耐候性鋼へ架替</text>
+<rect x="486" y="654" width="176" height="40" rx="9" fill="#fff" stroke="#ded8c8"/>
+<text x="496" y="670" font-size="10.5" font-weight="800" fill="#2a3550">松の参道</text>
+<text x="496" y="685" font-size="9.8" fill="#6b6552">推定樹齢350〜400年。中央は通れません</text>
+<rect x="242" y="716" width="196" height="40" rx="9" fill="#fff" stroke="#ded8c8"/>
+<text x="252" y="732" font-size="10.5" font-weight="800" fill="#2a3550">下り参道</text>
+<text x="252" y="747" font-size="9.8" fill="#6b6552">勢溜から祓橋まで、ゆるやかに下る</text>
+<text x="428" y="648" text-anchor="end" font-size="10" fill="#7fa0b3" font-weight="700">祓橋</text>
+<circle cx="556" cy="530" r="7" fill="none" stroke="#4a6b52" stroke-width="2"/>
+<text x="568" y="528" font-size="10" fill="#4a6b52" font-weight="700">御慈愛の御神像</text>
+<text x="568" y="540" font-size="9" fill="#7d8f83">因幡の白兎と大国主</text>
+<circle cx="330" cy="522" r="7" fill="none" stroke="#4a6b52" stroke-width="2"/>
+<text x="318" y="520" text-anchor="end" font-size="10" fill="#4a6b52" font-weight="700">ムスビの御神像</text>
+<g transform="translate(452,430)"><circle cx="-9" cy="0" r="6.5" fill="none" stroke="#a8443a" stroke-width="2"/><circle cx="9" cy="0" r="6.5" fill="none" stroke="#a8443a" stroke-width="2"/><circle cx="0" cy="-11" r="6.5" fill="none" stroke="#a8443a" stroke-width="2"/></g>
+<text x="482" y="432" font-size="10" fill="#a8443a" font-weight="800">← 宇豆柱の出土地点</text>
+<path d="M362,312 L392,312" stroke="#a8443a" stroke-width="2.6" marker-end="url(#a2)"/>
+<defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a8443a"/></marker></defs>
+<text x="356" y="316" text-anchor="end" font-size="10" fill="#a8443a" font-weight="800">西の遥拝場</text>
+<path d="M566,606 L452,574" fill="none" stroke="#2a3550" stroke-width="2.6" stroke-dasharray="8 6" opacity=".7"/>
+<path d="M452,574 L452,548" fill="none" stroke="#2a3550" stroke-width="2.6" stroke-dasharray="8 6" opacity=".7"/>
+<path d="M452,516 L452,432" fill="none" stroke="#2a3550" stroke-width="2.6" stroke-dasharray="8 6" opacity=".7"/>
+<path d="M452,382 L560,300 L560,224" fill="none" stroke="#2a3550" stroke-width="2.6" stroke-dasharray="8 6" opacity=".7"/>
+<path d="M560,180 L508,138" fill="none" stroke="#2a3550" stroke-width="2.6" stroke-dasharray="8 6" opacity=".7"/>
+<path d="M396,138 L344,224 L344,330" fill="none" stroke="#2a3550" stroke-width="2.6" stroke-dasharray="8 6" opacity=".7"/>
+<path d="M338,342 L236,412" fill="none" stroke="#2a3550" stroke-width="2.6" stroke-dasharray="8 6" opacity=".7"/>
+<circle cx="568" cy="600" r="12.5" fill="#2a3550" stroke="#fff" stroke-width="2.4"/><text x="568" y="604.3" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1</text>
+<circle cx="284" cy="569" r="12.5" fill="#2a3550" stroke="#fff" stroke-width="2.4"/><text x="284" y="573.3" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">2</text>
+<circle cx="496" cy="530" r="12.5" fill="#2a3550" stroke="#fff" stroke-width="2.4"/><text x="496" y="534.3" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">3</text>
+<circle cx="350" cy="463" r="12.5" fill="#2a3550" stroke="#fff" stroke-width="2.4"/><text x="350" y="467.3" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">4</text>
+<circle cx="372" cy="407" r="12.5" fill="#2a3550" stroke="#fff" stroke-width="2.4"/><text x="372" y="411.3" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">5</text>
+<circle cx="566" cy="209" r="12.5" fill="#2a3550" stroke="#fff" stroke-width="2.4"/><text x="566" y="213.3" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">6</text>
+<circle cx="388" cy="126" r="12.5" fill="#2a3550" stroke="#fff" stroke-width="2.4"/><text x="388" y="130.3" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">7</text>
+<circle cx="344" cy="342" r="12.5" fill="#2a3550" stroke="#fff" stroke-width="2.4"/><text x="344" y="346.3" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">8</text>
+<circle cx="108" cy="435" r="12.5" fill="#2a3550" stroke="#fff" stroke-width="2.4"/><text x="108" y="439.3" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">9</text>
+<rect x="26" y="556" width="86" height="74" rx="10" fill="#e7f0f5" stroke="#bcd2df" stroke-width="1.6"/>
+<text x="69" y="578" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4a7590">稲佐の浜</text>
+<text x="69" y="594" text-anchor="middle" font-size="9" fill="#5f8ba3">西へ約800m</text>
+<text x="69" y="609" text-anchor="middle" font-size="9" fill="#5f8ba3">砂を採ってから</text>
+<text x="69" y="622" text-anchor="middle" font-size="9" fill="#5f8ba3">素鵞社へ</text>
+<path d="M116,586 Q200,560 300,540" stroke="#9dc0d2" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+<text x="38" y="40" text-anchor="start" font-size="17" font-weight="800" fill="#1c2233">出雲大社 境内図</text>
+<text x="38" y="60" text-anchor="start" font-size="10.8" font-weight="600" fill="#6b6552">数字は公式が示す参拝順路。御本殿は八足門の前から拝み、瑞垣を左回りにまわります。</text>
+<g transform="translate(848,44)"><path d="M0,-16 L6,8 L0,3 L-6,8 Z" fill="#1c2233" opacity=".5"/><text x="0" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#1c2233" opacity=".5">N</text></g>
+<rect x="26" y="86" width="196" height="212" rx="11" fill="#fff" stroke="#ded8c8" stroke-width="1.4" opacity=".97"/>
+<text x="42" y="108" font-size="10.5" font-weight="800" fill="#8a8370" letter-spacing="1.2">参 拝 順 路</text>
+<circle cx="50" cy="126" r="8" fill="#2a3550"/><text x="50" y="130" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">1</text>
+<text x="64" y="130" font-size="10.2" fill="#4a4536">祓社ではじめに祓う</text>
+<circle cx="50" cy="145" r="8" fill="#2a3550"/><text x="50" y="149" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">2</text>
+<text x="64" y="149" font-size="10.2" fill="#4a4536">手水舎</text>
+<circle cx="50" cy="164" r="8" fill="#2a3550"/><text x="50" y="168" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">3</text>
+<text x="64" y="168" font-size="10.2" fill="#4a4536">銅鳥居</text>
+<circle cx="50" cy="183" r="8" fill="#2a3550"/><text x="50" y="187" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">4</text>
+<text x="64" y="187" font-size="10.2" fill="#4a4536">拝殿</text>
+<circle cx="50" cy="202" r="8" fill="#2a3550"/><text x="50" y="206" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">5</text>
+<text x="64" y="206" font-size="10.2" fill="#4a4536">八足門から御本殿を拝む</text>
+<circle cx="50" cy="221" r="8" fill="#2a3550"/><text x="50" y="225" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">6</text>
+<text x="64" y="225" font-size="10.2" fill="#4a4536">十九社（東）</text>
+<circle cx="50" cy="240" r="8" fill="#2a3550"/><text x="50" y="244" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">7</text>
+<text x="64" y="244" font-size="10.2" fill="#4a4536">素鵞社（お砂）</text>
+<circle cx="50" cy="259" r="8" fill="#2a3550"/><text x="50" y="263" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">8</text>
+<text x="64" y="263" font-size="10.2" fill="#4a4536">西の遥拝場・十九社（西）</text>
+<circle cx="50" cy="278" r="8" fill="#2a3550"/><text x="50" y="282" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">9</text>
+<text x="64" y="282" font-size="10.2" fill="#4a4536">神楽殿の大注連縄</text>
+<text x="38" y="814" font-size="10" fill="#a29a86">配置を簡略化した模式図です（縮尺・方位は正確ではありません）</text>
+</svg>
+</div>
+
+<h2><span class="n">7</span>境内を歩く ── 何がどこにあるか</h2>
+
+<h3>四つの鳥居</h3>
+<p class="desc">「石・木・鉄・銅で素材が全部違う」とよく紹介されますが、<b>この説明は現在は正確ではありません</b>。</p>
+<div class="tw">
+<table>
+<colgroup><col style="width:20%"><col style="width:22%"><col style="width:58%"></colgroup>
+<thead><tr><th>　</th><th>実際の素材</th><th>詳細</th></tr></thead>
+<tbody>
+<tr><td>一の鳥居<br>宇迦橋の大鳥居</td><td><b>鉄筋コンクリート</b><br><span style="color:#a8443a">（石ではない）</span></td><td>大正4年（1915）。高さ23m・柱間14m・柱径1.8m。実業家 小林徳一郎の寄進で、大正天皇御即位の記念。額の「出雲大社」は元宮司・元司法大臣の<b>千家尊福</b>の揮毫。2015年に登録有形文化財</td></tr>
+<tr><td>二の鳥居<br>勢溜の大鳥居</td><td><b>耐候性鋼</b><br><span style="color:#a8443a">（2018年10月〜）</span></td><td>それ以前は1968年建立の木製でした。<b>2018年10月2日竣功</b>、COR-TEN鋼10トン。ここが実質の入口</td></tr>
+<tr><td>三の鳥居<br>松の参道</td><td>鉄製とされる</td><td>公式サイトでの明記は確認できず</td></tr>
+<tr class="pick"><td>四の鳥居<br>銅鳥居</td><td><b>銅（碧銅）</b></td><td><b>寛文6年（1666）6月、毛利輝元の孫・綱広の寄進</b>。荒垣正門に立つ。重要文化財（2004年）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>祓社（はらえのやしろ）── まずここ</h3>
+<p class="desc">勢溜の大鳥居をくぐって<b>すぐ右手</b>、下り参道の右側にある小さな社。祭神は<b>祓戸四柱の神</b>。公式の説明は明快です ──「<b>出雲大社に参拝する人々は、まずここで身心を祓い清めていただきます</b>」。<b>素通りする人が最も多い場所</b>でもあります。</p>
+
+<h3>下り参道と松の参道</h3>
+<p class="desc">勢溜から祓橋にかけて、参道は<b>ゆるやかに下ります</b>。全国的に珍しいのは事実です。理由には「へりくだる心を表す」「勢溜が最も高く気が本殿へ流れ下る」「古代は砂丘と日本海に挟まれた地形だった」など諸説ありますが、<b>定説はありません</b>。</p>
+<div class="myth"><b>よくある誤り：</b>「出雲大社は日本三大下り宮のひとつ」── <b>違います</b>。三大下り宮は<b>一之宮貫前神社（群馬）・鵜戸神宮（宮崎）・草部吉見神社（熊本）</b>の3社で、出雲大社は含まれません。出雲のそれは階段で急降下するのではなく、緩やかな傾斜です。</div>
+<p class="desc">祓橋を渡ると三の鳥居、そこから<b>松の参道</b>。<b>古い木は推定樹齢350〜400年</b>で、整備は江戸初期にさかのぼります（公式FAQ）。<b>中央は歩けません</b>。現地では中央路が仕切られており、参拝者は左右を歩きます。理由は「神様の通り道」説と「<b>松の根の保護</b>」説がありますが、公式サイトに明記された記述は見当たりませんでした。実務的には根の保護が直接の理由と思われます。</p>
+
+<h3>拝殿 ── ここの注連縄は「小さい方」</h3>
+<p class="desc"><b>昭和28年（1953）5月、火災で旧拝殿が焼失</b>。現在の拝殿は<b>昭和34年（1959）</b>に総工費1億1千万円で竣功しました。設計は神社建築学の権威<b>福山敏男</b>で、<b>大社造と切妻造の折衷</b>という珍しい様式です。建坪485.10㎡（約147坪）、高さ12.9m。<br>
+<b>注連縄は長さ6.5m・重さ1t。</b>これでも十分大きいのですが、あの有名な巨大注連縄は<b>ここではありません</b>（後述）。</p>
+
+<h3>八足門 ── 通常はここまで</h3>
+<p class="desc">一般参拝は<b>八足門の前で御本殿を拝みます</b>（重要文化財・1667年）。門の奥にはさらに<b>楼門</b>があり、その奥が御本殿。門内に入れるのは正月三が日や特別参拝の機会に限られます。</p>
+<div class="note"><b>足元を見てください。</b>八足門の前の敷石に、<b>3つの円が束になった印</b>がはめ込まれています。これが<b>2000年に宇豆柱が出土した、まさにその地点</b>です。直径3mの柱がここに立っていた ── その実寸を足で確かめられる場所は、ここだけです。<br>
+（「赤い印」と紹介されることがありますが、色についての公式・文化庁・國學院の記述は確認できませんでした）</div>
+
+<h3>素鵞社（そがのやしろ）── お砂は「交換」します</h3>
+<p class="desc">御本殿の<b>真後ろ</b>、瑞垣の外・八雲山の裾に鎮座。祭神は<b>素戔嗚尊</b>で、大国主大神の親神にあたります。<br>
+ここの「<b>お砂</b>」は有名ですが、<b>作法を間違えている人が多い</b>ところです。公式FAQの手順はこうです。</p>
+<ul class="pl">
+<li><b>①</b> まず<b>稲佐の浜</b>（出雲大社から西へ約800m）へ行き、砂を採る</li>
+<li><b>②</b> 素鵞社にお参りする</li>
+<li><b>③</b> 採ってきた砂を<b>社殿の床縁下にお供えする</b></li>
+<li><b>④</b> そこにある<b>従来の御砂をいただいて帰る</b></li>
+</ul>
+<p class="desc">公式は<b>「ただいただいて帰るだけではいけません」</b>と明記しています。<b>先に稲佐の浜へ寄る必要がある</b>ので、これをやるなら順路の設計が変わります。</p>
+<div class="warn"><b>時間制限があります。</b>公式のお知らせ（令和8年5月3日付）に「<b>素鵞社で『お砂取り』をされる方は、午後4時30分までにお参り下さい</b>」。御本殿背後の区域は16:30に閉鎖されます。</div>
+<div class="myth">「素鵞社の裏で八雲山の岩肌に触れられる（禁足地に唯一触れられる場所）」という話が広く流布していますが、<b>公式サイトにこの記述は見つかりませんでした</b>。俗説の可能性があります。</div>
+
+<h3>十九社（東・西）── 神々のホテル</h3>
+<p class="desc">御本殿を挟んで東西に、細長い社殿が一棟ずつ。祭神は<b>八百萬神</b>。公式の説明はこうです ──「<b>神在祭の間（旧暦10/11〜17）、集われた全国各地の神々の宿所となる社です。通常は全国各地の神々の遙拝所です</b>」。扉が19並ぶ独特の外観で、<b>神在祭の期間だけ扉が開かれます</b>。</p>
+
+<h3>神楽殿 ── 巨大注連縄はここ</h3>
+<p class="desc">あの写真で見る巨大な注連縄は、<b>御本殿でも拝殿でもなく、荒垣の外・西側にある神楽殿</b>のものです。「本殿にあると思い込んで、拝殿だけ見て帰る」というのが最頻出の勘違いです。</p>
+<ul class="pl">
+<li><b>大注連縄：長さ 約13.6m・重さ 約5.2t</b>（胴回り最大8m）</li>
+<li><b>2026年7月21日、8年ぶりに架け替えられました</b> ── 今は真新しい状態です</li>
+<li>製作は<b>島根県飯南町</b>。田植えから最終工程の「大撚り合わせ」まで<b>約1年半</b>、稲わら1.5ヘクタール分</li>
+<li>建物はもともと千家國造家の大広間<b>「風調館」</b>。昭和56年に現在の神楽殿として建て替え。大広間270畳、<b>正面破風にステンドグラス</b>という神社建築では珍しい意匠</li>
+</ul>
+<div class="warn"><b>注連縄に硬貨を刺すのは、公式が明確に否定しています。</b><br>
+「注連縄は神様がお鎮まりになる御神域を示し結界する神聖なものです。その神聖な注連縄にお賽銭を投げ入れるという行為は、<b>神様に対して失礼にあたることです。従って縁起が良いことではありません</b>」（公式FAQ）。現在は刺さらないよう対策もされています。</div>
+
+<h3>うさぎの石像</h3>
+<p class="desc">境内のあちこちにウサギの石像がいます。『古事記』の<b>因幡の白兎</b> ── 皮を剥がれて苦しむウサギを大国主大神が助けた説話に由来し、大神の慈愛を表すモチーフです。<br>
+<b>数は増え続けています。</b>公式が数字を挙げた唯一の例は2020年2月の奉納記事で「<b>約50羽</b>」。二次資料では46体（2019年）、70羽近く（2023年）とバラつきます。奉納で増えるので、正確な現在数は誰にも分かりません。</p>
+
+<h2><span class="n">8</span>参拝作法</h2>
+<h3>二礼四拍手一礼 ── なぜ4回か</h3>
+<p class="desc"><b>公式の説明はシンプルです。</b>5月14日の例祭（勅祭）では<b>八拍手</b>を行う。「8」は日本の伝統で<b>無限・限りなし</b>を象徴するので、八拍手は限りない敬意を表す。日常の参拝は<b>その半分の4拍手</b>で、同じ心を込めて拝礼する ── これだけです。</p>
+<div class="myth"><b>よく語られるが、公式の説明ではないもの：</b>「四方（東西南北）を表す」「四季を表す」「<b>し</b>(4)あわせの語呂」「和魂・荒魂・幸魂・奇魂の四魂」「4＝死を忌まない出雲独自の考え」。どれも俗説です。<br>
+また<b>四拍手は出雲大社だけの作法ではありません</b>。<b>宇佐神宮</b>（大分）、<b>彌彦神社</b>（新潟）も四拍手です。</div>
+
+<h3>順路</h3>
+<p class="desc">公式FAQが示す順路は「<b>まず、御本殿前の八足門にて御本殿をお参りいただき、御本殿周辺の垣（瑞垣）を左回り（時計と反対回り）に進んでいただき、各御社殿をお参り下さい</b>」。<b>すべての社殿で二礼四拍手一礼</b>です。境内図の番号がこの順路です。</p>
+
+<h3>注連縄の向きが、他の神社と逆</h3>
+<p class="desc">これは<b>本当</b>で、しかも公式に理由が説明されています。</p>
+<div class="quote">
+「神社神道では、神様に向かって右方を上位、左方を下位としますので、一般的に神社では上位の右方が綯い始めで、左方を綯い終りとする張り方となっております。<b>しかし出雲大社では古来、他の神社とは反対に神様に向かって左方を上位、右方を下位</b>としていました。」
+<span class="yaku">── 根拠として公式は2つ挙げます。①御本殿内の客座五神で、尊貴第一の<b>天之御中主神が一番左</b>に祀られている ②江戸期の記録で、<b>上位の供物を向かって左へ進める</b>作法だった。</span>
+</div>
+<div class="myth">よく「<b>綯い方（撚る方向）が左右逆</b>」と説明されますが、<b>これは不正確</b>です。逆なのは<b>綯い始め＝太い側をどちらに置くか</b>という点。理由は出雲大社独自の<b>左方上位</b>の伝統です。</div>
+
+<h3>公式が「創作」と切って捨てた俗説</h3>
+<div class="myth"><b>「銅鳥居を触りながら回ると金まわりが良くなる」</b>── 公式FAQ：「<b>おもしろおかしく案内しようとする創作です。出雲大社に古からある信仰ではありません。</b>」<br>
+はっきり否定されているので、やらない方がいいです。</div>
+
+<h2><span class="n">9</span>神在月 ── 2026年の日程</h2>
+<p class="desc">旧暦10月、全国の八百万の神々が出雲に集まり、縁結びの<b>神議り（かむはかり）</b>を行うとされます。だから他の地域では「神無月」、出雲だけは「<b>神在月</b>」。神々は<b>十九社</b>を宿として滞在します。</p>
+<div class="tw">
+<table>
+<colgroup><col style="width:22%"><col style="width:16%"><col style="width:62%"></colgroup>
+<thead><tr><th>日付（2026年）</th><th>時刻</th><th>祭典</th></tr></thead>
+<tbody>
+<tr class="pick"><td>11月18日（水）</td><td>19:00</td><td><b>神迎神事・神迎祭</b>　神迎神事は<b>稲佐の浜</b>で。神々を先導して大社へ（旧暦10/10）</td></tr>
+<tr><td>11月19日（木）</td><td>9:00</td><td>神在祭（旧暦10/11）</td></tr>
+<tr><td>11月23日（月・祝）</td><td>10:00</td><td>献穀祭・神在祭・<b>縁結大祭</b>（旧暦10/15）</td></tr>
+<tr><td>11月25日（水）</td><td>10:00</td><td>神在祭・<b>縁結大祭</b>（旧暦10/17）</td></tr>
+<tr><td>11月25日（水）</td><td>16:00</td><td><b>神等去出祭（からさでさい）</b>　神々のお見送り</td></tr>
+<tr><td>12月4日（金）</td><td>16:00</td><td>第二神等去出祭（旧暦10/26）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="desc">公式が挙げる<b>神在社</b>（神々が立ち寄る社）は、出雲大社・<b>日御碕神社・朝山神社・万九千神社・熊野大社</b>の5社です。</p>
+
+<h2><span class="n">10</span>知っておくと効く実務</h2>
+<div class="tw">
+<table>
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tbody>
+<tr class="pick"><td>参拝時間</td><td><b>6:00〜19:00</b>。19時以降は御垣内が閉鎖され、銅鳥居前からの参拝に</td></tr>
+<tr class="pick"><td>御本殿背後</td><td><b>16:30に閉鎖</b>。素鵞社のお砂取りはこれまで</td></tr>
+<tr><td>御札・御守・御朱印</td><td>通常 8:30〜16:30／臨時窓口 6:30〜8:30、16:30〜19:00</td></tr>
+<tr><td>ご祈祷</td><td>9:15〜16:30（受付 8:40〜16:00、45分間隔）</td></tr>
+<tr><td>縁結糸</td><td>1,000円。<b>「裁縫にご使用下さい」</b>── 身につける物を縫うときに縫い込む糸です。持ち歩くお守りではありません</td></tr>
+<tr><td>境内の広さ</td><td>約18万㎡（5万6000坪）。境外の摂社・末社と山林を含めると約38万1000㎡</td></tr>
+</tbody>
+</table>
+</div>
+<div class="warn"><b>2026年8月現在、宇豆柱の実物は見られません。</b>展示先の<b>島根県立古代出雲歴史博物館</b>（出雲大社東隣）が耐震改修で<b>2025年4月〜2026年9月（予定）まで休館中</b>、<b>2026年10月1日リニューアルオープン予定</b>です。<br>
+ただし ──<b>出土した心御柱は、出雲大社の宝物殿（神祜殿）で見られます</b>。こちらは開いています。柱を見たいなら、宝物殿へ。</div>
+
+<h2><span class="n">11</span>雑学として面白いところ</h2>
+<ul class="pl">
+<li><b>幕が黒白。</b>慶事は紅白、弔事は黒白 ── という現代の常識とは別系統です。公式いわく「古来、黒が最も尊い色、次いで白。最高位の神職は黒の装束に白の袴を用いる」。この故事に倣い、境内の幕は古くから黒白</li>
+<li><b>国旗掲揚塔が47m。</b>平安時代の本殿が48mと伝わるので、<b>それより少し低く作ってある</b>。国旗は13.6m×9m、畳75畳分</li>
+<li><b>かつて三重塔があった。</b>江戸期まで杵築大社は神仏習合の場。寛文5年（1665）、その三重塔は但馬の名草神社（兵庫県養父市）へ譲渡され、<b>島根の宇龍港から船で日本海を渡り</b>、人力で妙見山の山上まで運ばれました。現在も重要文化財として建っています</li>
+<li><b>本殿は赤かった。</b>1609年時点の本殿は仏教的影響下で<b>赤く塗られていました</b>。1667年の寛文造営で仏教的要素を排除して無塗装化。今の白木の姿は、<b>明治の神仏分離より200年早い</b>、江戸前期の復古的改革の産物です</li>
+<li><b>国造は「霊」を継承する。</b>出雲国造家の代替わりでは<b>火継式（神火相続式）</b>が行われます。新国造は燧臼・燧杵を携えて<b>熊野大社</b>へ向かい、鑽火殿で火を起こす。<b>「火（ひ）」は「霊（ひ）」</b>であり、その火で調理したものを食べることで<b>先代の霊魂を体内に取り込む</b>。つまり国造は代替わりしても「同一の霊」を継承し続けるという思想です。現在の宮司は<b>第84代 千家尊祐</b>（2002年継承）</li>
+<li><b>源頼朝の御師を務めていた。</b>『吾妻鏡』に記載があります。江戸期には出雲御師の組織が全国に広がり、「出雲講」「甲子講」が成立。これが後の出雲大社教の基礎になりました</li>
+<li><b>「縁結び」は恋愛だけではない。</b>公式FAQ：「これは単に男女のご縁だけではありません。<b>人々を取り巻くあらゆる繋がりのご縁</b>です」</li>
+</ul>
+
+<footer>
+<p><b>主な出典</b></p>
+<div class="src">
+<a href="https://izumooyashiro.or.jp/">出雲大社 公式</a>｜
+<a href="https://izumooyashiro.or.jp/precinct/keidai-index/gohonden">同 御本殿</a>｜
+<a href="https://izumooyashiro.or.jp/precinct/haiden">同 拝殿</a>｜
+<a href="https://izumooyashiro.or.jp/precinct/keidai-index/kaguraden">同 神楽殿</a>｜
+<a href="https://izumooyashiro.or.jp/precinct/keidai-index/torii">同 銅鳥居</a>｜
+<a href="https://izumooyashiro.or.jp/precinct/keidai-index/setumatu">同 摂末社</a>｜
+<a href="https://izumooyashiro.or.jp/precinct/usagi">同 うさぎたち</a>｜
+<a href="https://izumooyashiro.or.jp/daisengu/history">同 御遷宮の歴史</a>｜
+<a href="https://izumooyashiro.or.jp/faq">同 よくあるご質問</a>｜
+<a href="https://izumooyashiro.or.jp/archives/faq/7898">FAQ 二礼四拍手一礼</a>｜
+<a href="https://izumooyashiro.or.jp/archives/faq/7902">FAQ 注連縄が逆な理由</a>｜
+<a href="https://izumooyashiro.or.jp/archives/faq/7888">FAQ 注連縄への賽銭</a>｜
+<a href="https://izumooyashiro.or.jp/archives/faq/7889">FAQ 銅鳥居の俗説</a>｜
+<a href="https://izumooyashiro.or.jp/archives/faq/7883">FAQ 御砂</a>｜
+<a href="https://izumooyashiro.or.jp/archives/faq/7885">FAQ 古代神殿の御柱</a>｜
+<a href="https://izumooyashiro.or.jp/archives/news/12552">参拝時間等について</a>｜
+<a href="https://izumooyashiro.or.jp/saiten-gyouzi/plans">令和8年 祭日表</a>｜
+<a href="https://online.bunka.go.jp/heritages/detail/146668">文化庁 出雲大社本殿</a>｜
+<a href="https://online.bunka.go.jp/heritages/detail/188016">文化庁 銅鳥居</a>｜
+<a href="https://online.bunka.go.jp/heritages/detail/280643">文化庁 宇迦橋大鳥居</a>｜
+<a href="https://online.bunka.go.jp/heritages/detail/146648">文化庁 神魂神社本殿</a>｜
+<a href="https://www.pref.shimane.lg.jp/life/bunka/bunkazai/tayori/inisiewohuru/index.data/izumoyasiro.pdf">島根県「天下無双の大廈」松尾充晶</a>｜
+<a href="https://www.pref.shimane.lg.jp/bunkazai/plusonline/index.data/lecture3-1.pdf">島根県「日本書紀と出雲」佐藤雄一</a>｜
+<a href="https://www.izm.ed.jp/">島根県立古代出雲歴史博物館</a>｜
+<a href="https://www.city.matsue.lg.jp/material/files/group/34/kouza24-6obinata.pdf">松江市史講座 大日方克己</a>｜
+<a href="https://www.mlit.go.jp/tagengo-db/common/001558435.pdf">国交省 中世本殿の遺構</a>｜
+<a href="https://www.mlit.go.jp/tagengo-db/common/001558441.pdf">国交省 本殿の変化</a>｜
+<a href="https://www.kokugakuin.ac.jp/article/53888">國學院大學 出雲大社の謎</a>｜
+<a href="https://www.homes.co.jp/cont/press/reform/reform_00198/">研究者の復元案比較</a>｜
+<a href="https://www.shimz.co.jp/topics/construction/item07/">清水建設 平成の大遷宮</a>｜
+<a href="https://www.kankou-shimane.com/pickup/8985.html">しまね観光ナビ 大注連縄架替(2026)</a>｜
+<a href="https://www.nipponsteel.com/news/20181031_100.html">日本製鉄 勢溜大鳥居</a>｜
+<a href="https://www.city.yabu.hyogo.jp/soshiki/kyoikuiinkai/shakaikyoiku/1/4/nagu/2540.html">養父市 出雲からきた三重塔</a>｜
+<a href="https://kojiki.co/genbun/episode29.html">古事記 国譲り 原文</a>
+</div>
+<p style="margin-top:16px"><b style="color:#2a3550">版：2026-08-13</b><br>
+数字・日付は上記出典に基づきます。公式サイト内でも数値が食い違う箇所（神楽殿の注連縄の寸法、屋根の檜皮の枚数など）があり、その場合は新しい・一次に近い方を採用し、本文中に幅を明記しました。<b>俗説・未確認の事項は、そのように明記しています。</b></p>
+</footer>
+
+</div>
+</body>
+</html>
